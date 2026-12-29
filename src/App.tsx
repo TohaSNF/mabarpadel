@@ -39,6 +39,7 @@ import { MatchesView } from './components/MatchesView';
 import { LeaderboardView } from './components/LeaderboardView';
 import { UsersDirectoryView } from './components/UsersDirectoryView';
 import { ProfileEditModal } from './components/ProfileEditModal';
+import { UserLevelCard } from './components/UserLevelCard';
 
 type AdminViewMode = 'dashboard' | 'setup' | 'tournament' | 'users';
 type Tab = 'matches' | 'leaderboard' | 'users';
@@ -501,6 +502,10 @@ export function App() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-6">
+        {!isAdmin && (
+          <UserLevelCard user={currentUser} tournaments={visibleTournaments} />
+        )}
+
         {isAdmin && adminView === 'dashboard' ? (
           <AdminDashboardView
             tournaments={sortedTournaments}
