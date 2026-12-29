@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Trophy, ShieldCheck, UserPlus, LogIn, Phone, User } from 'lucide-react';
+import { Trophy, ShieldCheck, UserPlus, LogIn, Phone, User, Lock } from 'lucide-react';
 import type { Gender, UserAccount } from '../types/padel';
 import { normalizePhone } from '../utils/storage';
 
@@ -15,12 +15,29 @@ export function AuthView({ users, onSignUp, onLogin }: AuthViewProps) {
   const [mode, setMode] = useState<Mode>('signup');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
   const [gender, setGender] = useState<Gender>('M');
   const [error, setError] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+
+    if (mode === 'admin') {
+      const expectedPassword =
+        (import.meta.env.VITE_ADMIN_PASSWORD as string | undefined) || 'MabarPadel2026!';
+      if (password !== expectedPassword) {
+        setError('Password admin salah.');
+        return;
+      }
+      const admin = users.find((u) => u.role === 'admin');
+      if (!admin) {
+        setError('Akun admin tidak ditemukan.');
+        return;
+      }
+      onLogin(admin);
+      return;
+    }
 
     const cleanPhone = normalizePhone(phone);
     if (!cleanPhone || cleanPhone.length < 6) {
@@ -43,28 +60,13 @@ export function AuthView({ users, onSignUp, onLogin }: AuthViewProps) {
       return;
     }
 
-    if (mode === 'login') {
-      const found = users.find((u) => normalizePhone(u.phone) === cleanPhone && u.role === 'user');
-      if (!found) {
-        const anyUser = users.find((u) => normalizePhone(u.phone) === cleanPhone);
-        if (anyUser) {
-          onLogin(anyUser);
-          return;
-        }
-        setError('Nomor HP belum terdaftar. Silakan Sign Up terlebih dahulu.');
-        return;
-      }
-      onLogin(found);
+    // User login
+    const found = users.find((u) => normalizePhone(u.phone) === cleanPhone && u.role === 'user');
+    if (!found) {
+      setError('Nomor HP belum terdaftar. Silakan Sign Up terlebih dahulu.');
       return;
     }
-
-    // Admin login
-    const admin = users.find((u) => u.role === 'admin' && normalizePhone(u.phone) === cleanPhone);
-    if (!admin) {
-      setError('Nomor HP admin tidak ditemukan.');
-      return;
-    }
-    onLogin(admin);
+    onLogin(found);
   };
 
   return (
@@ -177,21 +179,35 @@ export function AuthView({ users, onSignUp, onLogin }: AuthViewProps) {
               </>
             )}
 
-            <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                {mode === 'admin' ? 'Nomor HP Admin' : 'Nomor HP'}
-              </label>
-              <div className="relative">
-                <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Contoh: 081234567890"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3.5 text-sm text-white outline-none focus:border-emerald-500"
-                />
+            {mode === 'admin' ? (
+              <div>
+                <label className="mb-1.5 block text-xs font-medium text-slate-300">Password Admin</label>
+                <div className="relative">
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Masukkan password admin"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3.5 text-sm text-white outline-none focus:border-amber-500"
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <div>
+                <label className="mb-1.5 block text-xs font-medium text-slate-300">Nomor HP</label>
+                <div className="relative">
+                  <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Contoh: 081234567890"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3.5 text-sm text-white outline-none focus:border-emerald-500"
+                  />
+                </div>
+              </div>
+            )}
 
             {error && (
               <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
