@@ -8,6 +8,8 @@ import {
   ShieldCheck,
   User as UserIcon,
   LayoutDashboard,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import type { Gender, Tournament, UserAccount } from './types/padel';
 import {
@@ -53,6 +55,24 @@ export function App() {
   const [activeRoundIndex, setActiveRoundIndex] = useState<number>(0);
   const [adminView, setAdminView] = useState<AdminViewMode>('dashboard');
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('mabarpadel_theme_v1') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('mabarpadel_theme_v1', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   useEffect(() => {
     saveTournaments(tournaments);
@@ -375,7 +395,15 @@ export function App() {
   };
 
   if (!currentUser) {
-    return <AuthView users={users} onSignUp={handleSignUp} onLogin={handleLogin} />;
+    return (
+      <AuthView
+        users={users}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onSignUp={handleSignUp}
+        onLogin={handleLogin}
+      />
+    );
   }
 
   return (
@@ -449,6 +477,16 @@ export function App() {
                 </button>
               </>
             )}
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Ganti ke Daylight Court (Light)' : 'Ganti ke Night Court (Dark)'}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-emerald-500"
+            >
+              {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+              <span className="hidden sm:inline">{theme === 'dark' ? 'Daylight' : 'Night'}</span>
+            </button>
 
             <button
               type="button"

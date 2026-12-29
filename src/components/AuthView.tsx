@@ -1,17 +1,19 @@
 import { useState } from 'react';
-import { Trophy, ShieldCheck, UserPlus, LogIn, Phone, User, Lock } from 'lucide-react';
+import { Trophy, ShieldCheck, UserPlus, LogIn, Phone, User, Lock, Sun, Moon } from 'lucide-react';
 import type { Gender, UserAccount } from '../types/padel';
 import { normalizePhone } from '../utils/storage';
 
 interface AuthViewProps {
   users: UserAccount[];
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   onSignUp: (name: string, phone: string, gender: Gender) => UserAccount | { error: string };
   onLogin: (user: UserAccount) => void;
 }
 
 type Mode = 'signup' | 'login' | 'admin';
 
-export function AuthView({ users, onSignUp, onLogin }: AuthViewProps) {
+export function AuthView({ users, theme, onToggleTheme, onSignUp, onLogin }: AuthViewProps) {
   const [mode, setMode] = useState<Mode>('signup');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -70,15 +72,25 @@ export function AuthView({ users, onSignUp, onLogin }: AuthViewProps) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-slate-100">
+    <div className="relative flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-slate-100">
+      <button
+        type="button"
+        onClick={onToggleTheme}
+        title={theme === 'dark' ? 'Ganti ke Daylight Court (Light)' : 'Ganti ke Night Court (Dark)'}
+        className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-emerald-500"
+      >
+        {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+        {theme === 'dark' ? 'Daylight' : 'Night'}
+      </button>
+
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-slate-950 shadow-xl shadow-emerald-500/25">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20">
             <Trophy className="h-8 w-8" />
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight text-white">MabarPadel</h1>
           <p className="mt-1 text-sm text-slate-400">
-            Padel Matchmaker & Live Scoreboard • mirip app.pdlup.com
+            Padel Matchmaker & Live Scoreboard
           </p>
         </div>
 

@@ -1,10 +1,152 @@
 @import "tailwindcss";
 
+:root,
+:root[data-theme="dark"] {
+  --bg-page: #0b0d0c;
+  --bg-surface: #121614;
+  --bg-surface-2: #0f1311;
+  --border-subtle: #1f2421;
+  --text-primary: #f3f4f1;
+  --text-muted: #8a948d;
+  --accent: #ccff00;
+  --accent-fg: #0b0d0c;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg-page: #f6f7f4;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #eef1ec;
+  --border-subtle: #d8ddd6;
+  --text-primary: #111815;
+  --text-muted: #5b665f;
+  --accent: #0f5132;
+  --accent-fg: #d4ff3f;
+  color-scheme: light;
+}
+
 @layer base {
   body {
-    @apply bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.18s ease, color 0.18s ease;
+    -webkit-font-smoothing: antialiased;
   }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Night Court Editorial (dark) refinements */
+:root[data-theme="dark"] .bg-slate-950,
+:root[data-theme="dark"] .bg-slate-950\/90,
+:root[data-theme="dark"] .bg-slate-950\/70,
+:root[data-theme="dark"] .bg-slate-950\/60 {
+  background-color: var(--bg-page) !important;
+}
+
+:root[data-theme="dark"] .bg-slate-900,
+:root[data-theme="dark"] .bg-slate-900\/80,
+:root[data-theme="dark"] .bg-slate-900\/70,
+:root[data-theme="dark"] .bg-slate-900\/50 {
+  background-color: var(--bg-surface) !important;
+}
+
+:root[data-theme="dark"] .border-slate-800,
+:root[data-theme="dark"] .border-slate-800\/80,
+:root[data-theme="dark"] .border-slate-700 {
+  border-color: var(--border-subtle) !important;
+}
+
+:root[data-theme="dark"] .bg-emerald-500 {
+  background-color: var(--accent) !important;
+  color: var(--accent-fg) !important;
+}
+
+:root[data-theme="dark"] .text-emerald-400,
+:root[data-theme="dark"] .text-emerald-300 {
+  color: var(--accent) !important;
+}
+
+/* Daylight Court (light) overrides */
+:root[data-theme="light"] .min-h-screen,
+:root[data-theme="light"] .bg-slate-950,
+:root[data-theme="light"] .bg-slate-950\/90 {
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="light"] .bg-slate-950\/70,
+:root[data-theme="light"] .bg-slate-950\/60 {
+  background-color: var(--bg-surface-2) !important;
+}
+
+:root[data-theme="light"] .bg-slate-900,
+:root[data-theme="light"] .bg-slate-900\/80,
+:root[data-theme="light"] .bg-slate-900\/70,
+:root[data-theme="light"] .bg-slate-900\/50,
+:root[data-theme="light"] .bg-slate-800 {
+  background-color: var(--bg-surface) !important;
+}
+
+:root[data-theme="light"] .border-slate-800,
+:root[data-theme="light"] .border-slate-800\/80,
+:root[data-theme="light"] .border-slate-700 {
+  border-color: var(--border-subtle) !important;
+}
+
+:root[data-theme="light"] .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-subtle) !important;
+}
+
+:root[data-theme="light"] .text-white,
+:root[data-theme="light"] .text-slate-100,
+:root[data-theme="light"] .text-slate-200 {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="light"] .text-slate-300,
+:root[data-theme="light"] .text-slate-400,
+:root[data-theme="light"] .text-slate-500 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme="light"] .bg-emerald-500 {
+  background-color: var(--accent) !important;
+  color: var(--accent-fg) !important;
+}
+
+:root[data-theme="light"] .bg-emerald-500\/15,
+:root[data-theme="light"] .bg-emerald-500\/20 {
+  background-color: #d4ff3f !important;
+  color: #0f5132 !important;
+}
+
+:root[data-theme="light"] .text-emerald-400,
+:root[data-theme="light"] .text-emerald-300 {
+  color: #0f5132 !important;
+}
+
+:root[data-theme="light"] input,
+:root[data-theme="light"] select {
+  background-color: #ffffff !important;
+  color: #111815 !important;
+  border-color: #d8ddd6 !important;
+}
+
+:root[data-theme="light"] .from-emerald-950\/60 {
+  --tw-gradient-from: #eef1ec !important;
+  --tw-gradient-via: #ffffff !important;
+  --tw-gradient-to: #ffffff !important;
+}
+
+:root[data-theme="light"] .shadow-emerald-500\/20,
+:root[data-theme="light"] .shadow-emerald-500\/25,
+:root[data-theme="light"] .shadow-xl,
+:root[data-theme="light"] .shadow-2xl {
+  box-shadow: 0 1px 2px rgba(17, 24, 21, 0.06) !important;
 }
 
 @media print {
