@@ -4,13 +4,21 @@ const STORAGE_KEY = 'mabarpadel_tournaments_v1';
 const USERS_KEY = 'mabarpadel_users_v1';
 const SESSION_KEY = 'mabarpadel_session_v1';
 
-export const DEFAULT_ADMIN_PHONE = '081234567890';
+export const DEFAULT_ADMIN_PHONE = '087702283151';
 
 const SEED_USERS: UserAccount[] = [
   {
+    id: 'u-admin-toha',
+    name: 'Muhamad Toha',
+    phone: '087702283151',
+    gender: 'M',
+    role: 'admin',
+    createdAt: '2026-01-01T00:00:00.000Z',
+  },
+  {
     id: 'u-admin',
     name: 'Admin MabarPadel',
-    phone: DEFAULT_ADMIN_PHONE,
+    phone: '081234567890',
     gender: 'M',
     role: 'admin',
     createdAt: '2026-01-01T00:00:00.000Z',
