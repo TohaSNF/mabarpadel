@@ -15,22 +15,6 @@ const SEED_USERS: UserAccount[] = [
     role: 'admin',
     createdAt: '2026-01-01T00:00:00.000Z',
   },
-  {
-    id: 'u-admin',
-    name: 'Admin MabarPadel',
-    phone: '081234567890',
-    gender: 'M',
-    role: 'admin',
-    createdAt: '2026-01-01T00:00:00.000Z',
-  },
-  { id: 'u-1', name: 'Andi', phone: '081200000001', gender: 'M', role: 'user', createdAt: '2026-01-02T00:00:00.000Z' },
-  { id: 'u-2', name: 'Budi', phone: '081200000002', gender: 'M', role: 'user', createdAt: '2026-01-02T01:00:00.000Z' },
-  { id: 'u-3', name: 'Citra', phone: '081200000003', gender: 'F', role: 'user', createdAt: '2026-01-02T02:00:00.000Z' },
-  { id: 'u-4', name: 'Dewi', phone: '081200000004', gender: 'F', role: 'user', createdAt: '2026-01-02T03:00:00.000Z' },
-  { id: 'u-5', name: 'Eko', phone: '081200000005', gender: 'M', role: 'user', createdAt: '2026-01-02T04:00:00.000Z' },
-  { id: 'u-6', name: 'Fina', phone: '081200000006', gender: 'F', role: 'user', createdAt: '2026-01-02T05:00:00.000Z' },
-  { id: 'u-7', name: 'Gilang', phone: '081200000007', gender: 'M', role: 'user', createdAt: '2026-01-02T06:00:00.000Z' },
-  { id: 'u-8', name: 'Hana', phone: '081200000008', gender: 'F', role: 'user', createdAt: '2026-01-02T07:00:00.000Z' },
 ];
 
 export function normalizePhone(phone: string): string {

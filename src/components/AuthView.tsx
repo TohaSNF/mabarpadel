@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Trophy, ShieldCheck, UserPlus, LogIn, Phone, User } from 'lucide-react';
 import type { Gender, UserAccount } from '../types/padel';
-import { DEFAULT_ADMIN_PHONE, normalizePhone } from '../utils/storage';
+import { normalizePhone } from '../utils/storage';
 
 interface AuthViewProps {
   users: UserAccount[];
@@ -61,15 +61,10 @@ export function AuthView({ users, onSignUp, onLogin }: AuthViewProps) {
     // Admin login
     const admin = users.find((u) => u.role === 'admin' && normalizePhone(u.phone) === cleanPhone);
     if (!admin) {
-      setError(`Nomor HP admin tidak ditemukan. Default admin: ${DEFAULT_ADMIN_PHONE}`);
+      setError('Nomor HP admin tidak ditemukan.');
       return;
     }
     onLogin(admin);
-  };
-
-  const quickLoginAdmin = () => {
-    const admin = users.find((u) => u.role === 'admin');
-    if (admin) onLogin(admin);
   };
 
   return (
@@ -122,7 +117,7 @@ export function AuthView({ users, onSignUp, onLogin }: AuthViewProps) {
               onClick={() => {
                 setMode('admin');
                 setError('');
-                setPhone(DEFAULT_ADMIN_PHONE);
+                setPhone('');
               }}
               className={`inline-flex items-center justify-center gap-1 rounded-lg py-2 text-xs font-semibold transition ${
                 mode === 'admin'
@@ -196,11 +191,6 @@ export function AuthView({ users, onSignUp, onLogin }: AuthViewProps) {
                   className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3.5 text-sm text-white outline-none focus:border-emerald-500"
                 />
               </div>
-              {mode === 'admin' && (
-                <p className="mt-1.5 text-[11px] text-slate-400">
-                  Default demo admin: <span className="font-mono text-amber-300">{DEFAULT_ADMIN_PHONE}</span>
-                </p>
-              )}
             </div>
 
             {error && (
@@ -222,16 +212,6 @@ export function AuthView({ users, onSignUp, onLogin }: AuthViewProps) {
               {mode === 'admin' && 'Masuk ke Dashboard Admin'}
             </button>
           </form>
-
-          {mode === 'admin' && (
-            <button
-              type="button"
-              onClick={quickLoginAdmin}
-              className="mt-3 w-full rounded-xl border border-amber-500/30 bg-amber-500/10 py-2 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20"
-            >
-              Masuk Cepat sebagai Admin Demo
-            </button>
-          )}
         </div>
 
         <p className="text-center text-xs text-slate-500">
